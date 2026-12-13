@@ -38,6 +38,9 @@
   }
 
   color-scheme: light dark;
+  /* The header button stores an override in <meta name="color-scheme">; map it back so CSS follows it. */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+  &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
   accent-color: var(--accent);
   background: var(--bg);
   color: var(--text);
@@ -85,6 +88,44 @@ main:focus { outline: none; }
 .site-header nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .site-header nav a { display: inline-block; min-block-size: 24px; color: var(--text); text-decoration: none; padding-block: 0.15rem; }
 .site-header nav a:hover { color: var(--accent); text-decoration: underline; }
+.site-header nav ul { align-items: center; }
+
+/* ---------- Theme toggle: the sun's rays fold away and a bite slides in to make a crescent moon ---------- */
+.theme-toggle {
+  display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; padding: 0;
+  border: 1px solid color-mix(in oklab, var(--line) 60%, transparent); border-radius: 50%;
+  background: transparent; color: var(--text); cursor: pointer;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle[hidden] { display: none; }
+.theme-icon { inline-size: 1.35rem; block-size: 1.35rem; overflow: visible; }
+.sun-core { fill: currentColor; transform-origin: 12px 12px; }
+.sun-rays path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.sun-rays { transform-origin: 12px 12px; }
+/* Light (shown as a sun): the bite waits off to the top right */
+.moon-bite { transform: translate(8px, -8px); }
+@media (prefers-reduced-motion: no-preference) {
+  .sun-core, .sun-rays, .moon-bite { transition: transform 0.45s cubic-bezier(0.5, 1.4, 0.4, 1), opacity 0.3s ease; }
+}
+/* Dark (shown as a moon): bigger disc, bite in place, rays turned and folded away */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  .sun-core { transform: scale(1.7); }
+  .moon-bite { transform: translate(0, 0); }
+  .sun-rays { transform: rotate(-90deg) scale(0.4); opacity: 0; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) {
+    .sun-core { transform: scale(1.7); }
+    .moon-bite { transform: translate(0, 0); }
+    .sun-rays { transform: rotate(-90deg) scale(0.4); opacity: 0; }
+  }
+}
+/* The accessible name says what a press does; the inactive label is removed (no JS needed to keep it current) */
+.theme-to-light { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { .theme-to-dark { display: none; } .theme-to-light { display: inline; } }
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) { .theme-to-dark { display: none; } .theme-to-light { display: inline; } }
+}
 
 /* ---------- Buttons ---------- */
 .button {
