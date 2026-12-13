@@ -150,14 +150,15 @@ main:focus { outline: none; }
 .fine-print { color: var(--muted); font-size: 0.92rem; }
 
 /* ---------- Phone demo ---------- */
-.phone { margin: 0; justify-self: center; inline-size: min(100%, 22rem); }
+.phone { margin: 0; justify-self: center; inline-size: min(100%, 18rem); }
 .phone-screen {
   position: relative;
+  display: flex; flex-direction: column;
+  aspect-ratio: 9 / 19.5; /* a real phone's proportions; grows if the text needs more room */
   border: 7px solid var(--bezel);
   border-radius: 2.6rem;
   background: var(--card);
   padding: 0.7rem 0.85rem 1.9rem;
-  min-block-size: 31rem;
   box-shadow: 0 1.5rem 3rem -1.5rem color-mix(in oklab, var(--text) 45%, transparent);
 }
 
@@ -190,6 +191,15 @@ main:focus { outline: none; }
   display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: 50%;
   background: var(--accent); color: var(--on-accent); font-weight: 750; font-size: 0.9rem;
 }
+.phone-screen .chat { flex: 1; align-content: start; }
+.phone-compose {
+  display: flex; align-items: center; gap: 0.5rem; margin-block-start: 0.9rem;
+  padding: 0.45rem 0.45rem 0.45rem 0.9rem; border-radius: 999px; font-size: 0.85rem; color: var(--muted);
+  border: 1px solid color-mix(in oklab, var(--line) 55%, transparent);
+}
+.phone-compose span:first-child { flex: 1; }
+.phone-send { display: grid; place-items: center; inline-size: 1.8rem; block-size: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.phone-send svg { inline-size: 0.95rem; block-size: 0.95rem; fill: currentColor; }
 .phone-home {
   position: absolute; inset-inline: 0; inset-block-end: 0.6rem; margin-inline: auto;
   inline-size: 6.5rem; block-size: 0.28rem; border-radius: 999px;
